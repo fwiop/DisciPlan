@@ -1,0 +1,56 @@
+{
+  "name": "برنامه‌ریز هوشمند",
+  "short_name": "پلنر من",
+  "description": "برنامه‌ریز روزانه و هفتگی با تقویم، دسته‌بندی و حالت تاریک/روشن",
+  "start_url": "index.html", 
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#7e22ce",
+  "orientation": "portrait",
+  "lang": "fa",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshot-1.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide"
+    },
+    {
+      "src": "screenshot-2.png",
+      "sizes": "720x1280",
+      "type": "image/png",
+      "form_factor": "narrow"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "تقویم",
+      "short_name": "تقویم",
+      "description": "نمایش تقویم و انتخاب روز",
+        "start_url": "index.html", 
+      "icons": [{ "src": "icon-96.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "حالت تاریک",
+      "short_name": "دَرک مود",
+      "description": "تغییر به حالت تاریک",
+        "start_url": "index.html", 
+      "icons": [{ "src": "icon-moon-96.png", "sizes": "96x96" }]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+<!-- === planner.html === -->
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📅 برنامه‌ریز هوشمند</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#7e22ce" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="planner.css" />
+</head>
+<body id="body" class="p-2 sm:p-4 md:p-6 flex justify-center min-h-screen transition-colors duration-500 overflow-x-hidden">
+  <div id="container-box" class="container-box w-full max-w-6xl bg-white rounded-2xl p-4 sm:p-6 shadow-xl transition-all duration-500 relative">
+
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+      <div class="flex items-center gap-3">
+        <h1 class="text-xl sm:text-2xl md:text-3xl font-bold text-purple-800">✨ برنامه‌ریز هوشمند ✨</h1>
+        <div id="date-display" class="text-sm mt-1 font-medium text-gray-600 whitespace-nowrap"></div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="menu-btn" class="md:hidden p-2 bg-gray-200 hover:bg-gray-300 rounded-lg text-lg">☰</button>
+        <button onclick="toggleCalendar()" id="calendar-btn" class="px-3 py-2 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 transition flex items-center gap-1">
+          📅 <span class="hidden sm:inline">تقویم</span>
+        </button>
+        <button onclick="toggleDark()" id="dark-toggle" class="px-3 py-2 bg-purple-600 text-white rounded-xl hover:bg-purple-700 transition text-xl">
+          <span id="dark-icon">☀️</span>
+        </button>
+      </div>
+    </div>
+
+    <button onclick="goToToday()" id="today-btn" class="hidden mb-4 px-4 py-2 bg-amber-500 text-white rounded-xl hover:bg-amber-600 transition text-sm font-medium">
+      🏠 بازگشت به امروز
+    </button>
+
+    <div id="calendar-panel" class="mb-6 hidden">
+      <div id="calendar-header" class="flex justify-between items-center mb-3">
+        <button onclick="changeMonth(-1)" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700">◀</button>
+        <h3 id="month-year" class="font-bold text-lg"></h3>
+        <button onclick="changeMonth(1)" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700">▶</button>
+      </div>
+      <div id="calendar-grid" class="grid grid-cols-7 gap-1 text-center font-medium"></div>
+    </div>
+
+    <div id="main-content" class="flex flex-col lg:flex-row gap-6">
+      <!-- منوی موبایل -->
+      <div id="mobile-menu" class="fixed inset-0 z-50 hidden">
+        <div id="mobile-menu-overlay" class="absolute inset-0 bg-black bg-opacity-50"></div>
+        <div id="mobile-menu-content" class="absolute right-0 top-0 h-full w-64 bg-white shadow-lg p-4">
+          <div class="flex justify-between items-center mb-4">
+            <h2 class="font-bold text-lg">دسته‌بندی‌ها</h2>
+            <button onclick="closeMobileMenu()" class="text-gray-500 hover:text-gray-700">&times;</button>
+          </div>
+          <div class="space-y-3">
+            <button onclick="setCategory('all'); closeMobileMenu();" class="category-btn w-full p-3 rounded-xl">📋 کل برنامه‌ها</button>
+            <button onclick="setCategory('medicine'); closeMobileMenu();" class="category-btn w-full p-3 rounded-xl">🧼 مراقبت شخصی</button>
+            <button onclick="setCategory('study'); closeMobileMenu();" class="category-btn w-full p-3 rounded-xl">📚 مطالعه</button>
+            <button onclick="setCategory('other'); closeMobileMenu();" class="category-btn w-full p-3 rounded-xl">📝 کارهای روزمره</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- سایدبار دسکتاپ -->
+      <div id="desktop-sidebar" class="w-full lg:w-1/4 space-y-3 hidden md:block">
+        <button onclick="setCategory('all')" class="category-btn w-full p-3 rounded-xl">📋 کل برنامه‌ها</button>
+        <button onclick="setCategory('medicine')" class="category-btn w-full p-3 rounded-xl">🧼مراقبت شخصی</button>
+        <button onclick="setCategory('study')" class="category-btn w-full p-3 rounded-xl">📚 مطالعه</button>
+        <button onclick="setCategory('other')" class="category-btn w-full p-3 rounded-xl">📝 کارهای روزمره</button>
+      </div>
+
+      <!-- لیست کارها -->
+      <div class="w-full lg:w-3/4">
+        <h2 id="category-title" class="text-xl font-semibold mb-3">کل برنامه‌ها</h2>
+        <div id="task-list" class="space-y-3"></div>
+        <div class="flex gap-2 mt-4">
+          <input id="task-input" type="text" class="flex-1 p-2.5 border rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-400" placeholder="افزودن کار...">
+          <button onclick="addTask()" class="px-4 bg-purple-600 text-white rounded-xl hover:bg-purple-700 transition">+</button>
+        </div>
+        <h3 class="text-lg font-bold mt-6 flex items-center gap-1">
+          <span>✔</span> انجام‌شده‌ها
+        </h3>
+        <div id="done-list" class="space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- صداها -->
+  <audio id="beep-audio" src="beep.mp3"></audio>
+  <audio id="delete-audio" src="delete.mp3"></audio>
+  <script src="planner.js"></script>
+</body>
+</html>
